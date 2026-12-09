@@ -255,6 +255,19 @@ h3 {
   text-decoration: none;
 }
 
+.nav nav:not(.lang) {
+  margin-left: auto;
+}
+.nav .lang {
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.nav .lang a {
+  color: var(--muted);
+}
+
 .hero {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
@@ -623,6 +636,13 @@ details p {
 @media (max-width: 640px) {
   .wrap {
     padding-inline: 20px;
+  }
+  .nav .lang {
+    order: 1;
+  }
+  .nav nav:not(.lang) {
+    order: 2;
+    width: 100%;
   }
   .diagram {
     flex-direction: column;
