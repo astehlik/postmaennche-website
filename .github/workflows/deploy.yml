@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # The docs come from Postmännche's latest release, which this repository does not see.
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions: {}
 
@@ -26,7 +29,10 @@ jobs:
         env:
           APP_URL: ${{ vars.APP_URL }}
           IMPRINT_ADDRESS: ${{ vars.IMPRINT_ADDRESS }}
-        run: python3 scripts/build.py
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --require-hashes -r requirements.txt
+          .venv/bin/python scripts/build.py
 
       # The key may only write into the site's directory (rrsync -wo on the server).
       - name: Upload

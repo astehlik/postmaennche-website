@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="@DESCRIPTION@" />
+    <title>@TITLE@ – Postmännche</title>
+    <link rel="stylesheet" href="../landing/style.css" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../landing/icons/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="../landing/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1E2633" />
+  </head>
+  <body>
+    <header class="wrap nav">
+      <a class="brand" href="../en/" aria-label="Postmännche, home">
+        <svg class="logo" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+          <path class="logo-ribbons" d="M39 15Q47 13 51 7.5M40 17Q49 17 55 13" />
+          <path class="logo-cap" d="M22.5 19A9.5 11 0 0 1 41.5 19Z" />
+          <path class="logo-seam" d="M25.5 14Q32 11.5 38.5 14" />
+          <path
+            class="logo-body"
+            d="M8 32a12 12 0 0 1 12-12h24a12 12 0 0 1 12 12v10a12 12 0 0 1-12 12H24l-11 8 2-9.5A12 12 0 0 1 8 42z"
+          />
+          <circle class="logo-face" cx="23.5" cy="30.5" r="3.6" />
+          <circle class="logo-face" cx="40.5" cy="30.5" r="3.6" />
+          <path class="logo-face logo-mouth" d="M24.5 39.5H39.5L32 45.5Z" />
+        </svg>
+        <span class="wordmark">Postmänn<span>che</span></span>
+      </a>
+      <nav>
+        <a href="../en/#how">How it works</a>
+        <a href="../en/#selfhost">Self-host</a>
+        <a href="./">Docs</a>
+        <a href="https://github.com/astehlik/postmaennche" rel="noopener noreferrer">GitHub</a>
+        <a class="btn" href="../app/">Open chat</a>
+      </nav>
+    </header>
+
+    <main class="wrap doc">
+      <p class="kicker">@KICKER@</p>
+      <h1>@TITLE@</h1>
+      @CONTENT@
+    </main>
+
+    <footer class="wrap footer">
+      <div class="footer-brand">
+        <span class="brand">
+          <svg class="logo small" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+            <path class="logo-ribbons" d="M39 15Q47 13 51 7.5M40 17Q49 17 55 13" />
+            <path class="logo-cap" d="M22.5 19A9.5 11 0 0 1 41.5 19Z" />
+            <path class="logo-seam" d="M25.5 14Q32 11.5 38.5 14" />
+            <path
+              class="logo-body"
+              d="M8 32a12 12 0 0 1 12-12h24a12 12 0 0 1 12 12v10a12 12 0 0 1-12 12H24l-11 8 2-9.5A12 12 0 0 1 8 42z"
+            />
+            <circle class="logo-face" cx="23.5" cy="30.5" r="3.6" />
+            <circle class="logo-face" cx="40.5" cy="30.5" r="3.6" />
+            <path class="logo-face logo-mouth" d="M24.5 39.5H39.5L32 45.5Z" />
+          </svg>
+          <span class="wordmark">Postmänn<span>che</span></span>
+        </span>
+        <p>
+          An independent project, not affiliated with
+          <a href="https://delta.chat" rel="noopener noreferrer">Delta Chat</a>. Made in Hesse with Ebbelwoi and
+          WebAssembly.
+        </p>
+      </div>
+      <nav>
+        <a href="./">Docs</a>
+        <a href="https://github.com/astehlik/postmaennche" rel="noopener noreferrer">GitHub</a>
+        <a href="@IMPRINT_URL@">Imprint</a>
+        <a href="@PRIVACY_URL@">Privacy</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -7,6 +7,7 @@ RewriteCond %{HTTP:Accept-Language} ^de [NC]
 RewriteRule ^$ /de/ [R=302,L,E=LANG_REDIRECT:1]
 RewriteRule ^$ /en/ [R=302,L,E=LANG_REDIRECT:1]
 RewriteRule ^(de|en)/legal$ $1/legal.html [END]
+RewriteRule ^docs/([a-z-]+)$ docs/$1.html [END]
 
 Header always set Vary Accept-Language env=LANG_REDIRECT
 Header always set Content-Security-Policy "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
