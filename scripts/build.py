@@ -182,7 +182,7 @@ def build_docs():
                 f'{note}<div lang="en">\n{body}\n</div>\n<p class="doc-source">{origin} · '
                 f'<a href="{source}" rel="noopener noreferrer">{t["github"]}</a></p>'
             )
-            kicker = f'<a href="./">{t["docs"]}</a> · {html.escape(ref)}'
+            kicker = f'<a href="./">{t["docs"]}</a>'
             write_doc(template, lang, name, title, kicker, t[name], content)
             cards.append(
                 f'<li><a href="{name}"><strong lang="en">{html.escape(title)}</strong>'
