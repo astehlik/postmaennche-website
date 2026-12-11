@@ -179,7 +179,7 @@ def build_docs():
         for name, (title, body) in docs.items():
             source = f"https://github.com/{REPO}/blob/{ref}/docs/{name}.md"
             content = (
-                f'{note}<div lang="en">\n{body}\n</div>\n<p class="doc-source">{origin} · '
+                f'<div lang="en">\n{body}\n</div>\n<p class="doc-source">{origin} · '
                 f'<a href="{source}" rel="noopener noreferrer">{t["github"]}</a></p>'
             )
             kicker = f'<a href="./">{t["docs"]}</a>'
