@@ -90,7 +90,7 @@ def render(text, ref):
 def write_doc(template, name, title, kicker, description, content):
     page = (
         template.replace("@TITLE@", html.escape(title))
-        .replace("@KICKER@", html.escape(kicker))
+        .replace("@KICKER@", kicker)
         .replace("@DESCRIPTION@", html.escape(description))
         .replace("@CONTENT@", content)
     )
@@ -112,7 +112,7 @@ def build_docs():
         content = render(body, ref) + (
             f'\n<p class="doc-source">{origin} · <a href="{source}" rel="noopener noreferrer">View on GitHub</a></p>'
         )
-        write_doc(template, name, title, f"Docs · {ref}", description, content)
+        write_doc(template, name, title, f'<a href="./">Docs</a> · {html.escape(ref)}', description, content)
         cards.append(
             f'<li><a href="{name}"><strong>{html.escape(title)}</strong><span>{html.escape(description)}</span></a></li>'
         )

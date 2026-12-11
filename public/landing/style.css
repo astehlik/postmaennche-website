@@ -714,6 +714,9 @@ details p {
 .doc th {
   font-weight: 600;
 }
+.doc .kicker a {
+  color: inherit;
+}
 .doc .doc-source {
   margin-top: 56px;
   font-size: 14px;
