@@ -102,8 +102,8 @@
               <span class="mono">03</span>
               <h3>Spricht Delta Chat</h3>
               <p>
-                Schreib mit allen, die Delta Chat nutzen – auf dem Handy, am Rechner oder im Web. Dasselbe Netzwerk,
-                dieselben Einladungslinks.
+                Schreib mit allen, die Delta Chat nutzen – auf dem Handy, am Rechner oder im Web. Gruppen,
+                Sprachnachrichten, Umfragen und Audio- und Videoanrufe zu zweit.
               </p>
             </li>
             <li>
@@ -127,9 +127,9 @@
           <li>
             <h3>Profil anlegen</h3>
             <p>
-              Wähle eine Passphrase, die dein Profil in diesem Browser versiegelt, und einen Namen. Eine neue Adresse
-              auf dem Relay wird für dich eingerichtet. Du nutzt schon Delta Chat? Dann importiere stattdessen dein
-              Backup.
+              Wähl die Adresse, die du nutzen willst, und eine Passphrase, die dein Profil in diesem Browser versiegelt.
+              Eine neue Adresse gibt’s hier nur mit Einladungslink – frag die Person, die den Server betreibt. Du nutzt
+              schon Delta Chat? Dann hol dir stattdessen dein Profil aus der App.
             </p>
           </li>
           <li>
@@ -165,6 +165,11 @@
           <div class="link"><span>TLS (IMAP / SMTP)</span></div>
           <div class="node"><strong>Chatmail-Relay</strong><span>speichert verschlüsselte Mails</span></div>
         </div>
+        <p class="diagram-note">
+          Deine Adresse liegt auf einem Chatmail-Server, den dieser Server nicht erreicht? Dieselbe Bridge läuft auch
+          als kleines Programm auf deinem eigenen Computer, für Windows, macOS und Linux.
+          <a href="../docs/local-bridge" hreflang="en">Bridge auf deinem Computer (Englisch)&nbsp;→</a>
+        </p>
         <div class="grid">
           <article>
             <h3>Bausteine von Delta Chat</h3>
@@ -186,7 +191,11 @@
             <h3>Abgeschottete Seite</h3>
             <p>
               Eine strenge Content Security Policy und Subresource Integrity sorgen dafür, dass nur der Code dieses
-              Builds auf der Seite läuft. Unter Einstellungen → Version siehst du, welchen Build du bekommen hast.
+              Builds auf der Seite läuft. Der Build ist reproduzierbar: Unter Einstellungen → Version steht sein Digest,
+              und
+              <a href="../docs/security#verifying-the-web-client" hreflang="en"
+                >du kannst prüfen, was ein Server ausliefert</a
+              >.
             </p>
           </article>
           <article>
@@ -208,12 +217,15 @@
             <p>
               Des Postmännche ist Open Source. Web-App, Bridge und Einladungsdienst gibt es als Docker-Images, sie
               laufen hinter jedem Reverse Proxy. Die Bridge leitet nur verschlüsselte Bytes weiter – Browser können von
-              sich aus kein IMAP oder SMTP.
+              sich aus kein IMAP oder SMTP. Du legst fest, welche Relays sie erreichen darf, und verteilst
+              Einladungslinks, wenn dein Relay keine freie Anmeldung hat.
             </p>
+            <a href="../docs/deployment" hreflang="en">Anleitung zum Betrieb (Englisch) →</a>
             <a href="https://github.com/astehlik/postmaennche" rel="noopener noreferrer">Auf GitHub ansehen →</a>
           </div>
           <pre class="terminal mono"><span>$</span> git clone https://github.com/astehlik/postmaennche
 <span>$</span> cp .env.example .env
+<span class="comment"># BRIDGE_ALLOWED_HOSTS auf dein Relay setzen</span>
 <span>$</span> docker compose up -d --build
 <span class="comment"># Ei gude, des Postamt is uff.</span></pre>
         </div>
@@ -230,6 +242,22 @@
             Ja, mit demselben Profil auf beiden Geräten. Dann empfangen beide alle Nachrichten, und was du auf einem
             sendest oder liest, erscheint auch auf dem anderen. Des Postmännche führt dich durch die Übertragung des
             Profils, per Backup-Datei oder QR-Code.
+          </p>
+        </details>
+        <details>
+          <summary>Kann ich mich auf mehreren Geräten mit Adresse und Passwort anmelden?</summary>
+          <p>
+            Nur auf dem ersten. Jedes Gerät, das sich selbst anmeldet, erzeugt eigene Schlüssel, und dann können die
+            Geräte die Nachrichten der anderen nicht lesen. Übertrag stattdessen dein Profil: Des Postmännche bietet
+            „Handy einrichten“, die Übertragung in einen anderen Browser und Backups.
+          </p>
+        </details>
+        <details>
+          <summary>Kann ich meine Adresse von einem anderen Chatmail-Server behalten?</summary>
+          <p>
+            Ja. Wenn dieser Server ihn nicht erreicht, startest du die Bridge auf deinem eigenen Computer: ein kleines
+            Programm, das die verschlüsselte Verbindung weiterreicht. Des Postmännche zeigt dir die Schritte für dein
+            System. <a href="../docs/local-bridge" hreflang="en">Bridge auf deinem Computer (Englisch)</a>
           </p>
         </details>
         <details>
@@ -252,6 +280,13 @@
             Die Kryptografie ist dieselbe. Der Unterschied ist, wie der Code zu dir kommt: Eine Web-App wird bei jedem
             Besuch von diesem Server geladen, du vertraust also jedes Mal dem Betreiber. Am sichersten sind die nativen
             Delta-Chat-Apps oder ein selbst betriebenes Postmännche.
+          </p>
+        </details>
+        <details>
+          <summary>Was geht noch nicht?</summary>
+          <p>
+            Broadcast-Kanäle, verschlüsselte Backups und andere Webxdc-Apps als die Umfrage. Anrufe gehen zu zweit,
+            nicht in Gruppen.
           </p>
         </details>
       </section>

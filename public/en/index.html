@@ -101,7 +101,10 @@
             <li>
               <span class="mono">03</span>
               <h3>Speaks Delta Chat</h3>
-              <p>Chat with anyone on Delta Chat – phone, desktop or web. Same network, same invite links.</p>
+              <p>
+                Chat with anyone on Delta Chat – phone, desktop or web. Groups, voice messages, polls, and audio and
+                video calls one-to-one.
+              </p>
             </li>
             <li>
               <span class="mono">04</span>
@@ -123,8 +126,9 @@
           <li>
             <h3>Create a profile</h3>
             <p>
-              Choose a passphrase that seals your profile in this browser, and a name. A new address is set up on the
-              relay for you. Already on Delta Chat? Import your backup instead.
+              Pick the address you want to use and a passphrase that seals your profile in this browser. A new address
+              here needs an invite link – ask whoever runs the server. Already on Delta Chat? Bring your profile over
+              from the app instead.
             </p>
           </li>
           <li>
@@ -160,6 +164,11 @@
           <div class="link"><span>TLS (IMAP / SMTP)</span></div>
           <div class="node"><strong>Chatmail relay</strong><span>stores encrypted mail</span></div>
         </div>
+        <p class="diagram-note">
+          Your address is on a chatmail server this one doesn’t connect to? The same bridge runs as a small program on
+          your own computer, for Windows, macOS and Linux.
+          <a href="../docs/local-bridge">Bridge on your computer&nbsp;→</a>
+        </p>
         <div class="grid">
           <article>
             <h3>Delta Chat’s building blocks</h3>
@@ -180,7 +189,8 @@
             <h3>Locked down page</h3>
             <p>
               A strict Content Security Policy and subresource integrity mean only this build’s own code runs on the
-              page. Settings → Version shows which build you got.
+              page. The build is reproducible: Settings → Version shows its digest, and
+              <a href="../docs/security#verifying-the-web-client">you can check what a server delivers</a>.
             </p>
           </article>
           <article>
@@ -201,12 +211,14 @@
             <p>
               Postmännche is open source. The web app, bridge and invite service ship as Docker images and work behind
               any reverse proxy. The bridge only forwards encrypted bytes – browsers can’t speak IMAP or SMTP on their
-              own.
+              own. Tell it which relays it may reach, and hand out invite links if your relay is closed to sign-ups.
             </p>
+            <a href="../docs/deployment">Deployment guide →</a>
             <a href="https://github.com/astehlik/postmaennche" rel="noopener noreferrer">View on GitHub →</a>
           </div>
           <pre class="terminal mono"><span>$</span> git clone https://github.com/astehlik/postmaennche
 <span>$</span> cp .env.example .env
+<span class="comment"># set BRIDGE_ALLOWED_HOSTS to your relay</span>
 <span>$</span> docker compose up -d --build
 <span class="comment"># Ei gude, Postamt is open.</span></pre>
         </div>
@@ -222,6 +234,22 @@
           <p>
             Yes, with the same profile on both devices, so both receive all messages and what you send or read on one
             shows up on the other. Postmännche walks you through moving the profile, with a backup file or a QR code.
+          </p>
+        </details>
+        <details>
+          <summary>Can I log in with my address and password on several devices?</summary>
+          <p>
+            Only on the first one. Every device that logs in on its own creates its own keys, and the devices then can’t
+            read each other’s messages. Move the profile instead: Postmännche offers “Set up phone”, the transfer to
+            another browser and backups.
+          </p>
+        </details>
+        <details>
+          <summary>Can I keep my address from another chatmail server?</summary>
+          <p>
+            Yes. If this server doesn’t connect to it, run the bridge on your own computer: a small program that
+            forwards the encrypted connection. Postmännche shows you the steps for your system.
+            <a href="../docs/local-bridge">Bridge on your computer</a>
           </p>
         </details>
         <details>
@@ -244,6 +272,13 @@
             The cryptography is the same. The trade-off is how the code reaches you: a web app is loaded from this
             server on every visit, so you trust whoever runs it each time. For the highest assurance, use the native
             Delta Chat apps or host Postmännche yourself.
+          </p>
+        </details>
+        <details>
+          <summary>What doesn’t work yet?</summary>
+          <p>
+            Broadcast channels, encrypted backups and webxdc apps other than the poll. Calls work one-to-one, not in
+            groups.
           </p>
         </details>
       </section>

@@ -469,6 +469,11 @@ h3 {
   right: 0;
   border-top: 2px dashed var(--stamp);
 }
+.diagram-note {
+  max-width: 760px;
+  margin-top: -24px;
+  color: var(--soft);
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
