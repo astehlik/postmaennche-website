@@ -1,5 +1,6 @@
 """Copies public/ to dist/, renders the app's docs into dist/docs/ and fills in the app link and the imprint."""
 
+import hashlib
 import html
 import json
 import os
@@ -198,6 +199,12 @@ def build_docs():
         write_doc(template, lang, "index", t["docs"], "Gut zu wisse", t["overview"], index)
 
 
+def versioned(match):
+    """Adds the file's hash to its URL, so browsers load a changed file instead of a cached one."""
+    digest = hashlib.sha256((DIST / "landing" / match[2].split("landing/", 1)[1]).read_bytes()).hexdigest()
+    return f'{match[1]}?v={digest[:12]}"'
+
+
 shutil.rmtree(DIST, ignore_errors=True)
 shutil.copytree(PUBLIC, DIST)
 build_docs()
@@ -209,6 +216,7 @@ for page in DIST.glob("*/**/*.html"):
     legal = "legal" if page.parent.parent == DIST else "../legal"
     text = page.read_text(encoding="utf-8")
     text = text.replace('href="../app/"', f'href="{html.escape(app_url)}"')
+    text = re.sub(r'((?:href|src)="((?:\.\./)+landing/[^"?#]+))"', versioned, text)
     # Without an address there is no imprint page, and empty links are hidden by the stylesheet.
     text = text.replace('href="@IMPRINT_URL@"', f'href="{legal}#imprint"' if address else 'href=""')
     text = text.replace('href="@PRIVACY_URL@"', f'href="{legal}#privacy"' if address else 'href=""')
