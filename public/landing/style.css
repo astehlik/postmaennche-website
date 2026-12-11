@@ -714,6 +714,13 @@ details p {
 .doc th {
   font-weight: 600;
 }
+.doc .doc-note {
+  margin-bottom: 32px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--rose);
+  color: var(--on-rose);
+}
 .doc .kicker a {
   color: inherit;
 }

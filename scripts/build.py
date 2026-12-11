@@ -19,10 +19,52 @@ DIST = ROOT / "dist"
 REPO = "astehlik/postmaennche"
 
 # Pages for users and operators; the docs for contributors stay on GitHub.
-DOCS = {
-    "local-bridge": "Run the bridge on your own computer to reach chatmail servers the server’s bridge does not.",
-    "security": "What Postmännche encrypts, what the bridge sees, and how to check which build a server delivers.",
-    "deployment": "Run Postmännche with Docker behind a reverse proxy, next to a chatmail relay and with invites.",
+DOCS = ["local-bridge", "security", "deployment"]
+
+DELTA_CHAT = '<a href="https://delta.chat" rel="noopener noreferrer">Delta Chat</a>'
+
+# The docs exist in English; the German pages frame them in German so the rest of the site stays German.
+TEXTS = {
+    "en": {
+        "home": "Postmännche, home",
+        "how": "How it works",
+        "selfhost": "Self-host",
+        "docs": "Docs",
+        "open": "Open chat",
+        "language": "Language",
+        "imprint": "Imprint",
+        "privacy": "Privacy",
+        "footer": f"An independent project, not affiliated with {DELTA_CHAT}. Made in Hesse with Ebbelwoi and WebAssembly.",
+        "english_only": "",
+        "release": "From release {ref}",
+        "main": "From the main branch",
+        "github": "View on GitHub",
+        "development": 'Building and testing Postmännche: <a href="{url}" rel="noopener noreferrer">development docs on GitHub</a>.',
+        "overview": "The documentation of Postmännche.",
+        "local-bridge": "Run the bridge on your own computer to reach chatmail servers the server’s bridge does not.",
+        "security": "What Postmännche encrypts, what the bridge sees, and how to check which build a server delivers.",
+        "deployment": "Run Postmännche with Docker behind a reverse proxy, next to a chatmail relay and with invites.",
+    },
+    "de": {
+        "home": "Postmännche, Startseite",
+        "how": "So funktioniert’s",
+        "selfhost": "Selbst betreiben",
+        "docs": "Doku",
+        "open": "Zum Chat",
+        "language": "Sprache",
+        "imprint": "Impressum",
+        "privacy": "Datenschutz",
+        "footer": f"Ein unabhängiges Projekt, ohne Verbindung zu {DELTA_CHAT}. Gemacht in Hessen, mit Ebbelwoi und WebAssembly.",
+        "english_only": "Die Doku gibt es zurzeit nur auf Englisch.",
+        "release": "Aus Release {ref}",
+        "main": "Aus dem main-Branch",
+        "github": "Auf GitHub ansehen",
+        "development": 'Bauen und testen: <a href="{url}" rel="noopener noreferrer">Entwickler-Doku auf GitHub</a> (Englisch).',
+        "overview": "Die Dokumentation zum Postmännche.",
+        "local-bridge": "Starte die Bridge auf deinem eigenen Computer, um Chatmail-Server zu erreichen, die die Bridge des Servers nicht erreicht.",
+        "security": "Was des Postmännche verschlüsselt, was die Bridge sieht und wie du prüfst, welchen Build ein Server ausliefert.",
+        "deployment": "Des Postmännche mit Docker hinter einem Reverse Proxy betreiben, neben einem Chatmail-Relay und mit Einladungen.",
+    },
 }
 
 app_url = os.environ.get("APP_URL", "").strip()
@@ -87,61 +129,87 @@ def render(text, ref):
     return markdown.markdown(text, extensions=["tables", "fenced_code", "toc", LinkExtension(ref)])
 
 
-def write_doc(template, name, title, kicker, description, content):
+def lang_switch(lang, name):
+    """The other language's version of this page, like the switch on the other pages."""
+    path = "" if name == "index" else name
+    items = []
+    for other, label in (("de", "Deutsch"), ("en", "English")):
+        if other == lang:
+            items.append(f'<span aria-current="page" lang="{other}" title="{label}">{other.upper()}</span>')
+        else:
+            items.append(
+                f'<a href="../../{other}/docs/{path}" hreflang="{other}" lang="{other}" aria-label="{label}">'
+                f"{other.upper()}</a>"
+            )
+    return "".join(items)
+
+
+def write_doc(template, lang, name, title, kicker, description, content):
+    t = TEXTS[lang]
+    page = template
+    for key in ("home", "how", "selfhost", "docs", "open", "language", "imprint", "privacy"):
+        page = page.replace(f"@L_{key.upper()}@", html.escape(t[key]))
     page = (
-        template.replace("@TITLE@", html.escape(title))
+        page.replace("@L_FOOTER@", t["footer"])
+        .replace("@LANG_SWITCH@", lang_switch(lang, name))
+        .replace("@CONTENT_LANG@", lang if name == "index" else "en")
+        .replace("@LANG@", lang)
+        .replace("@TITLE@", html.escape(title))
         .replace("@KICKER@", kicker)
         .replace("@DESCRIPTION@", html.escape(description))
         .replace("@CONTENT@", content)
     )
-    (DIST / "docs" / f"{name}.html").write_text(page, encoding="utf-8")
+    (DIST / lang / "docs" / f"{name}.html").write_text(page, encoding="utf-8")
 
 
 def build_docs():
     ref, sources = docs_source()
     template = (ROOT / "templates" / "doc.html").read_text(encoding="utf-8")
-    (DIST / "docs").mkdir()
-    origin = f"From release {ref}" if ref != "main" else "From the main branch"
-    cards = []
-    for name, description in DOCS.items():
+    docs = {}
+    for name in DOCS:
         title, _, body = sources[name].partition("\n")
         if not title.startswith("# "):
             raise SystemExit(f"docs/{name}.md does not start with a title")
-        title = title.removeprefix("# ").strip()
-        source = f"https://github.com/{REPO}/blob/{ref}/docs/{name}.md"
-        content = render(body, ref) + (
-            f'\n<p class="doc-source">{origin} · <a href="{source}" rel="noopener noreferrer">View on GitHub</a></p>'
+        docs[name] = title.removeprefix("# ").strip(), render(body, ref)
+    for lang, t in TEXTS.items():
+        (DIST / lang / "docs").mkdir()
+        origin = t["release"].format(ref=ref) if ref != "main" else t["main"]
+        note = f'<p class="doc-note">{t["english_only"]}</p>\n' if t["english_only"] else ""
+        cards = []
+        for name, (title, body) in docs.items():
+            source = f"https://github.com/{REPO}/blob/{ref}/docs/{name}.md"
+            content = (
+                f'{note}<div lang="en">\n{body}\n</div>\n<p class="doc-source">{origin} · '
+                f'<a href="{source}" rel="noopener noreferrer">{t["github"]}</a></p>'
+            )
+            kicker = f'<a href="./">{t["docs"]}</a> · {html.escape(ref)}'
+            write_doc(template, lang, name, title, kicker, t[name], content)
+            cards.append(
+                f'<li><a href="{name}"><strong lang="en">{html.escape(title)}</strong>'
+                f"<span>{html.escape(t[name])}</span></a></li>"
+            )
+        development = t["development"].format(url=f"https://github.com/{REPO}/blob/{ref}/docs/development.md")
+        index = (
+            f'{note}<ul class="doc-list">\n' + "\n".join(cards) + f'\n</ul>\n<p class="doc-source">{development}</p>'
         )
-        write_doc(template, name, title, f'<a href="./">Docs</a> · {html.escape(ref)}', description, content)
-        cards.append(
-            f'<li><a href="{name}"><strong>{html.escape(title)}</strong><span>{html.escape(description)}</span></a></li>'
-        )
-    development = f"https://github.com/{REPO}/blob/{ref}/docs/development.md"
-    index = (
-        '<ul class="doc-list">\n'
-        + "\n".join(cards)
-        + f'\n</ul>\n<p class="doc-source">Building and testing Postmännche: <a href="{development}"'
-        ' rel="noopener noreferrer">development docs on GitHub</a>.</p>'
-    )
-    write_doc(template, "index", "Docs", "Gut zu wisse", "The documentation of Postmännche.", index)
+        write_doc(template, lang, "index", t["docs"], "Gut zu wisse", t["overview"], index)
 
 
 shutil.rmtree(DIST, ignore_errors=True)
 shutil.copytree(PUBLIC, DIST)
 build_docs()
 
-for page in DIST.glob("*/*.html"):
+for page in DIST.glob("*/**/*.html"):
     if page.name == "legal.html" and not address:
         page.unlink()
         continue
-    # The docs are in English and link the English imprint.
-    legal = "legal" if page.parent.name in ("de", "en") else "../en/legal"
+    legal = "legal" if page.parent.parent == DIST else "../legal"
     text = page.read_text(encoding="utf-8")
     text = text.replace('href="../app/"', f'href="{html.escape(app_url)}"')
     # Without an address there is no imprint page, and empty links are hidden by the stylesheet.
     text = text.replace('href="@IMPRINT_URL@"', f'href="{legal}#imprint"' if address else 'href=""')
     text = text.replace('href="@PRIVACY_URL@"', f'href="{legal}#privacy"' if address else 'href=""')
     text = text.replace("@IMPRINT_ADDRESS@", html.escape(address))
-    if "@IMPRINT" in text or "@PRIVACY" in text:
+    if "@IMPRINT" in text or "@PRIVACY" in text or re.search(r"@L_[A-Z]+@", text):
         raise SystemExit(f"{page} has a placeholder left")
     page.write_text(text, encoding="utf-8")

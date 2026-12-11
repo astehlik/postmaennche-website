@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="@LANG@">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="description" content="@DESCRIPTION@" />
     <title>@TITLE@ – Postmännche</title>
-    <link rel="stylesheet" href="../landing/style.css" />
-    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
-    <link rel="icon" href="../landing/icons/favicon-32.png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="../landing/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../landing/style.css" />
+    <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../../landing/icons/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="../../landing/icons/apple-touch-icon.png" />
     <meta name="theme-color" content="#1E2633" />
   </head>
   <body>
     <header class="wrap nav">
-      <a class="brand" href="../en/" aria-label="Postmännche, home">
+      <a class="brand" href="../" aria-label="@L_HOME@">
         <svg class="logo" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
           <path class="logo-ribbons" d="M39 15Q47 13 51 7.5M40 17Q49 17 55 13" />
           <path class="logo-cap" d="M22.5 19A9.5 11 0 0 1 41.5 19Z" />
@@ -30,17 +30,18 @@
         <span class="wordmark">Postmänn<span>che</span></span>
       </a>
       <nav>
-        <a href="../en/#how">How it works</a>
-        <a href="../en/#selfhost">Self-host</a>
-        <a href="./">Docs</a>
+        <a href="../#how">@L_HOW@</a>
+        <a href="../#selfhost">@L_SELFHOST@</a>
+        <a href="./">@L_DOCS@</a>
         <a href="https://github.com/astehlik/postmaennche" rel="noopener noreferrer">GitHub</a>
-        <a class="btn" href="../app/">Open chat</a>
+        <a class="btn" href="../app/">@L_OPEN@</a>
       </nav>
+      <nav class="lang" aria-label="@L_LANGUAGE@">@LANG_SWITCH@</nav>
     </header>
 
     <main class="wrap doc">
       <p class="kicker">@KICKER@</p>
-      <h1>@TITLE@</h1>
+      <h1 lang="@CONTENT_LANG@">@TITLE@</h1>
       @CONTENT@
     </main>
 
@@ -61,17 +62,13 @@
           </svg>
           <span class="wordmark">Postmänn<span>che</span></span>
         </span>
-        <p>
-          An independent project, not affiliated with
-          <a href="https://delta.chat" rel="noopener noreferrer">Delta Chat</a>. Made in Hesse with Ebbelwoi and
-          WebAssembly.
-        </p>
+        <p>@L_FOOTER@</p>
       </div>
       <nav>
-        <a href="./">Docs</a>
+        <a href="./">@L_DOCS@</a>
         <a href="https://github.com/astehlik/postmaennche" rel="noopener noreferrer">GitHub</a>
-        <a href="@IMPRINT_URL@">Imprint</a>
-        <a href="@PRIVACY_URL@">Privacy</a>
+        <a href="@IMPRINT_URL@">@L_IMPRINT@</a>
+        <a href="@PRIVACY_URL@">@L_PRIVACY@</a>
       </nav>
     </footer>
   </body>
