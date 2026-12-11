@@ -73,8 +73,8 @@ if not app_url:
 address = os.environ.get("IMPRINT_ADDRESS", "").strip()
 
 
-def fetch(url):
-    with urllib.request.urlopen(url, timeout=30) as res:
+def fetch(url, headers=None):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers or {}), timeout=30) as res:
         return res.read().decode("utf-8")
 
 
@@ -83,7 +83,10 @@ def docs_source():
     local = os.environ.get("DOCS_DIR")
     if local:
         return "main", {name: Path(local, f"{name}.md").read_text(encoding="utf-8") for name in DOCS}
-    tag = json.loads(fetch(f"https://api.github.com/repos/{REPO}/releases/latest"))["tag_name"]
+    # Anonymous API requests from shared CI runners run into GitHub's rate limit.
+    token = os.environ.get("GITHUB_TOKEN")
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    tag = json.loads(fetch(f"https://api.github.com/repos/{REPO}/releases/latest", headers))["tag_name"]
     if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
         raise SystemExit(f"unexpected release tag {tag!r}")
     raw = f"https://raw.githubusercontent.com/{REPO}/{tag}/docs"

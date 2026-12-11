@@ -29,6 +29,7 @@ jobs:
         env:
           APP_URL: ${{ vars.APP_URL }}
           IMPRINT_ADDRESS: ${{ vars.IMPRINT_ADDRESS }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 -m venv .venv
           .venv/bin/pip install --require-hashes -r requirements.txt
